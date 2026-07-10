@@ -1,0 +1,16 @@
+{
+  "name": "Divyansh Ahuja — Portfolio",
+  "short_name": "DA Portfolio",
+  "description": "Software Engineer & Competitive Programmer",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d17",
+  "theme_color": "#090d17",
+  "icons": [
+    {
+      "src": "/logo.jpg",
+      "type": "image/jpeg",
+      "sizes": "192x192"
+    }
+  ]
+}
