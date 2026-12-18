@@ -9,10 +9,10 @@ const EXPERIENCES = [
     org: "IIT Ropar",
     date: "May 2025 – Jul 2025",
     bullets: [
-      "Designed adaptive cache architectures using <strong>ChampSim</strong> simulator",
-      "Implemented <strong>CEASER, CEASER-S, and ScatterCache</strong> mechanisms",
+      "Studied adaptive cache architectures using <strong>ChampSim</strong> simulator",
+      "Analyzed <strong>CEASER, CEASER-S, and ScatterCache</strong> mechanisms",
       "Conducted performance and security analysis of cache subsystems",
-      "Improved resilience against <strong>side-channel attacks by ~15%</strong>",
+      "Compared cache misses and instructions per cycle across randomized cache designs",
     ],
     tags: ["ChampSim", "C++", "Cache Architecture", "Security Analysis"],
     
@@ -28,6 +28,13 @@ const EXPERIENCES = [
       "Collaborated with cross-functional teams for scalable solutions",
     ],
     tags: ["Leadership", "System Reliability", "Team Management", "Event Tech"],
+  },
+  {
+    role: "Class Representative",
+    org: "Chandigarh University",
+    date: "Semesters 3, 5 and 6",
+    bullets: ["Organized student feedback sessions and coordinated course communication with faculty."],
+    tags: ["Leadership", "Communication", "Coordination"],
   },
 ];
 
@@ -83,7 +90,7 @@ export default function Experience() {
                     <h3 className="text-lg font-bold text-[var(--text)]">{exp.role}</h3>
                     <p className="text-sm text-[var(--indigo)] font-medium mt-0.5">{exp.org}</p>
                   </div>
-                  <span className="font-mono text-[11px] text-[var(--text-dim)] border border-[var(--border)] rounded-full px-3 py-1 whitespace-nowrap">
+                  <span className="font-mono text-[11px] text-[var(--text-dim)] border border-[var(--border)] rounded-full px-3 py-1">
                     {exp.date}
                   </span>
                 </div>

@@ -13,21 +13,22 @@ const ThemeContext = createContext<ThemeContextValue | null>(null);
 
 function applyTheme(theme: Theme) {
   const root = document.documentElement;
+  root.dataset.theme = theme;
   root.classList.toggle("light", theme === "light");
   root.classList.toggle("dark", theme === "dark");
 }
 
 export default function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
-    const storedTheme = window.localStorage.getItem("theme");
-    const initialTheme: Theme =
-      storedTheme === "light" || storedTheme === "dark"
-        ? storedTheme
-        : window.matchMedia("(prefers-color-scheme: light)").matches
-          ? "light"
-          : "dark";
+    let storedTheme = null;
+    try {
+      storedTheme = window.localStorage.getItem("portfolio-theme");
+    } catch {
+      // Private browsing may block storage.
+    }
+    const initialTheme: Theme = storedTheme === "dark" ? "dark" : "light";
 
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setTheme(initialTheme);
@@ -35,12 +36,14 @@ export default function ThemeProvider({ children }: { children: React.ReactNode 
   }, []);
 
   const toggleTheme = () => {
-    setTheme((currentTheme) => {
-      const nextTheme = currentTheme === "dark" ? "light" : "dark";
-      window.localStorage.setItem("theme", nextTheme);
-      applyTheme(nextTheme);
-      return nextTheme;
-    });
+    const nextTheme = theme === "dark" ? "light" : "dark";
+    applyTheme(nextTheme);
+    setTheme(nextTheme);
+    try {
+      window.localStorage.setItem("portfolio-theme", nextTheme);
+    } catch {
+      // Keep the selection for this page even without persistence.
+    }
   };
 
   return <ThemeContext.Provider value={{ theme, toggleTheme }}>{children}</ThemeContext.Provider>;

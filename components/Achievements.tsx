@@ -1,5 +1,6 @@
 "use client";
 
+import { getStats } from "@/lib/stats";
 import { useRef, useState, useEffect, useMemo } from "react";
 import { motion, useInView } from "framer-motion";
 import { ExternalLink, Calendar, Flame, Check } from "lucide-react";
@@ -32,13 +33,22 @@ const ACHIEVEMENTS = [
     cert: "https://drive.google.com/file/d/15PpRki3B39R_UoawGIaWAoGzJ43o-lXe/view?usp=sharing",
     style: "from-[rgba(99,102,241,0.1)] to-[rgba(139,92,246,0.05)] border-[rgba(99,102,241,0.28)]",
   },
+  ...[
+    ["2nd Position", "Real Life Problem Coding Competition"],
+    ["2nd Position", "Chandigarh University Hackathon"],
+    ["3rd Position", "Joy of Coding Competition"],
+    ["University Selection", "Smart India Hackathon"],
+  ].map(([title, org]) => ({
+    title, org, detail: org === "Smart India Hackathon" ? "Ministry of Railways problem statement" : "",
+    icon: "#", cert: null, style: "border-[var(--border)]",
+  })),
 ];
 
 const CERTS = [
   {
     icon: "🏅",
     name: "NPTEL Cloud Computing",
-    badge: "Silver Certificate",
+    badge: "IIT Kharagpur / Silver Certificate",
     link: "https://drive.google.com/file/d/1zdcdAA1CoxWzkaekBKD9zTWXOQjfR5X_/view?usp=sharing",
   },
   {
@@ -72,6 +82,7 @@ export default function Achievements() {
   const [hoveredCell, setHoveredCell] = useState<{ count: number; date: Date } | null>(null);
 
   const [statsData, setStatsData] = useState({
+    current: [] as (number | null)[],
     leetcodeMax: "—",
     leetcodeSolved: "—",
     cfMax: "—",
@@ -89,45 +100,30 @@ export default function Achievements() {
   });
 
   useEffect(() => {
-    // cache: no-store forces browser to always hit the API, never use cached response
-    fetch("/api/stats", { cache: "no-store" })
-      .then((res) => res.json())
+    getStats()
       .then((data) => {
-        if (data && !data.error) {
-          setStatsData({
-            leetcodeMax: String(data.leetcode.max),
-            leetcodeSolved: String(data.leetcode.solved),
-            cfMax: String(data.codeforces.max),
-            cfSolved: String(data.codeforces.solved),
-            ccMax: String(data.codechef.max),
-            ccSolved: String(data.codechef.solved),
-            solved: String(data.totalSolved),
-            activeDays: String(data.activeDays),
-            maxStreak: data.maxStreak,
-            consistencyRate: data.consistencyRate,
-            heatmap: data.heatmap,
-            activeYears: data.activeYears || [2024, 2025, 2026],
-            monthlyActivity: data.monthlyActivity || {},
-            isLoading: false,
-          });
-        } else {
-          // API returned an error field — fall back to static data gracefully
-          console.warn("[Stats] API returned error, using fallback data", data?.message);
-          setStatsData({
-            leetcodeMax: "1982", leetcodeSolved: "1054",
-            cfMax: "1445",     cfSolved: "231",
-            ccMax: "1485",     ccSolved: "40",
-            solved: "1899",    activeDays: "607",
-            maxStreak: 127,    consistencyRate: 97.6,
-            heatmap: [],       activeYears: [2024, 2025, 2026],
-            monthlyActivity: {},
-            isLoading: false,
-          });
-        }
+
+         setStatsData({
+           current: [data.leetcode.current, data.codeforces.current, data.codechef.current],
+           leetcodeMax: String(data.leetcode.max),
+           leetcodeSolved: String(data.leetcode.solved),
+           cfMax: String(data.codeforces.max),
+           cfSolved: String(data.codeforces.solved),
+           ccMax: String(data.codechef.max),
+           ccSolved: String(data.codechef.solved),
+           solved: String(data.totalSolved),
+           activeDays: String(data.activeDays),
+           maxStreak: data.maxStreak,
+           consistencyRate: data.consistencyRate,
+           heatmap: data.heatmap,
+           activeYears: data.activeYears || [2024, 2025, 2026],
+           monthlyActivity: data.monthlyActivity || {},
+           isLoading: false,
+         });
       })
       .catch((err) => {
         console.error("[Stats] Network error loading live stats:", err);
-        setStatsData((prev) => ({ ...prev, isLoading: false }));
+        setStatsData((prev) => ({ ...prev, solved: "2037", activeDays: "736", leetcodeMax: "1982", leetcodeSolved: "1176", cfMax: "1445", cfSolved: "244", ccMax: "1485", ccSolved: "40", maxStreak: 154, consistencyRate: 90, isLoading: false }));
       });
   }, []);
 
@@ -141,6 +137,7 @@ export default function Achievements() {
     { platform: "LeetCode",       rating: statsData.leetcodeMax,              badge: `⚔️ Knight · ${statsData.leetcodeSolved} Solved`,  link: "https://leetcode.com/u/divyansh2005/" },
     { platform: "Codeforces",     rating: statsData.cfMax,                     badge: `🔵 Specialist · ${statsData.cfSolved} Solved`,    link: "https://codeforces.com/profile/Divyansh_Ahuja_08" },
     { platform: "CodeChef",       rating: statsData.ccMax,                     badge: `⭐ 3 Star · ${statsData.ccSolved} Solved`,        link: "https://www.codechef.com/users/divyanshahuja" },
+    { platform: "GitHub", rating: "GitHub", badge: "Public repositories", link: "https://github.com/DivyanshAhuja08" },
     { platform: "Codolio Profile", rating: statsData.solved,                   badge: `🏆 ${statsData.activeDays} Active Days`,          link: "https://codolio.com/profile/ypVw6hwn" },
   ];
 
@@ -231,7 +228,7 @@ export default function Achievements() {
           initial={{ opacity: 0, y: 24 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.1, duration: 0.6 }}
-          className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8"
+          className="platforms grid gap-3 mb-8"
         >
           {dynamicCpStats.map((stat, i) => (
             <motion.a
@@ -253,13 +250,17 @@ export default function Achievements() {
               ) : (
                 <div className="font-display font-extrabold text-3xl gradient-text mb-1">{stat.rating}</div>
               )}
-              {/* Badge — shows skeleton while loading */}
+              <p className="text-xs mb-2 text-[var(--text-muted)] break-words">
+                {i < 3 ? "Peak rating" : i === 4 ? "Problems solved" : ""}
+                {statsData.current[i] != null && " / Current " + statsData.current[i]}
+                <br />{["divyansh2005", "Divyansh_Ahuja_08", "divyanshahuja", "DivyanshAhuja08", "ypVw6hwn"][i]}
+              </p>
               {statsData.isLoading ? (
                 <div className="h-3 w-28 mx-auto rounded bg-[var(--bg-soft)] animate-pulse mb-2" />
               ) : (
                 <div className="text-xs text-[var(--text-muted)] mb-2">{stat.badge}</div>
               )}
-              <span className="text-[10px] text-[var(--indigo)] opacity-0 group-hover:opacity-100 transition-opacity">
+              <span className="text-xs font-medium text-[var(--indigo)]">
                 View Profile →
               </span>
             </motion.a>
@@ -312,9 +313,9 @@ export default function Achievements() {
             </div>
           </div>
 
-          <div className="grid lg:grid-cols-[1fr_280px] md:grid-cols-[1fr_240px] gap-6 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-4 items-start">
             {/* Heatmap Grid scrollable on mobile */}
-            <div ref={scrollContainerRef} className="overflow-x-auto pb-2 scrollbar-custom">
+            <div ref={scrollContainerRef} className="overflow-x-auto p-1 pb-2 scrollbar-custom" role="region" aria-label="Monthly coding activity" tabIndex={0}>
               <div className="flex min-w-max items-start gap-3 select-none">
                 {monthGroups.map((group) => (
                   <div key={group.key} className="flex shrink-0 flex-col gap-2">
@@ -340,8 +341,14 @@ export default function Achievements() {
                             return (
                               <div
                                 key={dIdx}
-                                onMouseEnter={() => setHoveredCell({ count: cell.count, date: cell.date })}
-                                onMouseLeave={() => setHoveredCell(null)}
+                                onPointerEnter={event => {
+                                  if (event.pointerType === "mouse") setHoveredCell(cell);
+                                }}
+                                onPointerLeave={event => {
+                                  if (event.pointerType === "mouse") setHoveredCell(null);
+                                }}
+                                onClick={() => setHoveredCell(cell)}
+                                data-selected={hoveredCell?.date === cell.date}
                                 className={`w-3.5 h-3.5 rounded-[2px] transition-all cursor-crosshair shrink-0 relative ${getCellColorClass(
                                    cell.count
                                  )} ${
@@ -369,7 +376,7 @@ export default function Achievements() {
             </div>
 
             {/* Codolio Activity Dashboard */}
-            <div className="flex flex-col gap-4 w-full">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-1 gap-4 w-full">
               {/* Tooltip Inspector */}
               <div className="p-4 bg-[var(--bg-alt)] border border-[var(--border)] rounded-xl flex flex-col justify-center min-h-[96px] text-center md:text-left transition-all">
                 {hoveredCell ? (
@@ -394,7 +401,7 @@ export default function Achievements() {
                   </div>
                 ) : (
                   <div className="text-xs text-[var(--text-muted)] py-1 font-medium">
-                    Hover over grid cells to inspect daily solved problems.
+                    Tap or hover over a day to see problems solved.
                   </div>
                 )}
               </div>
@@ -419,10 +426,10 @@ export default function Achievements() {
         </motion.div>
 
         {/* Achievement Cards */}
-        <div className="grid md:grid-cols-3 gap-5 mb-12">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
           {ACHIEVEMENTS.map((ach, i) => (
             <motion.div
-              key={ach.title}
+              key={ach.org}
               initial={{ opacity: 0, y: 28 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.25 + i * 0.12, duration: 0.55, ease: "easeOut" }}
@@ -461,7 +468,7 @@ export default function Achievements() {
                 <div className="flex items-center gap-3 p-4 bg-[var(--bg-card)] border border-[var(--border)] rounded-xl hover:border-[var(--border-hov)] hover:-translate-y-0.5 transition-all duration-200 h-full">
                   <span className="text-2xl shrink-0">{cert.icon}</span>
                   <div className="flex-1 min-w-0">
-                    <div className="text-sm font-semibold text-[var(--text)] truncate">{cert.name}</div>
+                    <div className="text-sm font-semibold text-[var(--text)]">{cert.name}</div>
                     <div className="text-[11px] text-[var(--text-dim)] mt-0.5">{cert.badge}</div>
                   </div>
                   {cert.link && <ExternalLink size={13} className="text-[var(--text-dim)] shrink-0" />}

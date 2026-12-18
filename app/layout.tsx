@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import { Inter, Outfit, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import LenisProvider from "@/components/providers/LenisProvider";
 import ThemeProvider from "@/components/providers/ThemeProvider";
+import { site, profiles } from "@/lib/profile";
 import { cn } from "@/lib/utils";
 
 /* ── Google Fonts ── */
@@ -19,63 +19,21 @@ const outfit = Outfit({
 });
 
 const jetbrainsMono = JetBrains_Mono({
+  preload: false,
   subsets: ["latin"],
   variable: "--font-jetbrains",
   display: "swap",
 });
 
 /* ── SEO Metadata ── */
+const title = "Divyansh Ahuja | Software Engineer, Generative AI & Full Stack Developer";
+const description = "Divyansh Ahuja is a final-year Computer Science and Engineering student graduating in 2027, IIT Ropar Research Intern, Generative AI and Full Stack Developer, LeetCode Knight, and Codeforces Specialist with 1,700+ coding problems solved.";
+
 export const metadata: Metadata = {
-  title: {
-    default: "Divyansh Ahuja | Software Engineer & Competitive Programmer",
-    template: "%s | Divyansh Ahuja",
-  },
-  description:
-    "Software Engineer specializing in MERN Stack, Backend Development, and Competitive Programming. LeetCode Knight with 1982 peak rating. 1900+ problems solved across LeetCode, Codeforces & CodeChef. IIT Ropar Research Intern.",
-  keywords: [
-    "Divyansh Ahuja",
-    "Software Engineer",
-    "MERN Stack Developer",
-    "Full Stack Developer",
-    "Competitive Programmer",
-    "LeetCode Knight",
-    "Backend Developer",
-    "React Developer",
-    "Node.js Developer",
-    "Chandigarh University",
-    "IIT Ropar Research Intern",
-    "divyansh ahuja portfolio",
-    "divyansh2005",
-  ],
-  authors: [{ name: "Divyansh Ahuja", url: "https://codolio.com/profile/ypVw6hwn" }],
-  creator: "Divyansh Ahuja",
-  publisher: "Divyansh Ahuja",
-  category: "technology",
-  openGraph: {
-    title: "Divyansh Ahuja | Software Engineer & Competitive Programmer",
-    description:
-      "Software Engineer with MERN expertise, IIT Ropar Research experience, and 1900+ coding problems solved. LeetCode Knight · Codeforces Specialist.",
-    url: "https://divyanshahuja.dev",
-    siteName: "Divyansh Ahuja — Portfolio",
-    locale: "en_US",
-    type: "website",
-    images: [
-      {
-        url: "/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "Divyansh Ahuja — Software Engineer & Competitive Programmer",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Divyansh Ahuja | Software Engineer & Competitive Programmer",
-    description:
-      "Software Engineer with MERN expertise, IIT Ropar Research, and 1900+ coding problems solved.",
-    images: ["/og-image.png"],
-    creator: "@divyanshahuja",
-  },
+  title, description,
+  keywords: ["Divyansh Ahuja","Software Engineer","Generative AI Developer","Agentic AI Developer","AI Engineer","LangChain Developer","LangGraph Developer","RAG Developer","Python Developer","Backend Developer","Full Stack Developer","MERN Stack Developer","AWS Developer","Cloud Developer","Competitive Programmer","IIT Ropar Research Intern","Chandigarh University","2027 Graduate"],
+  openGraph: { title, description, url: site, type: "profile", images: ["/avatar.jpg"] },
+  twitter: { card: "summary", title, description, images: ["/avatar.jpg"] },
   robots: {
     index: true,
     follow: true,
@@ -96,9 +54,9 @@ export const metadata: Metadata = {
     ],
     shortcut: "/logo.jpg",
   },
-  metadataBase: new URL("https://divyanshahuja.dev"),
+  metadataBase: new URL(site),
   alternates: {
-    canonical: "https://divyanshahuja.dev",
+    canonical: site,
   },
   manifest: "/site.webmanifest",
 };
@@ -109,21 +67,21 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      data-theme="light"
       className={cn(inter.variable, outfit.variable, jetbrainsMono.variable, "font-sans")}
       suppressHydrationWarning
     >
       <head>
         <link rel="icon" href="/logo.jpg" type="image/jpeg" />
-        <meta name="theme-color" content="#090d17" media="(prefers-color-scheme: dark)" />
-        <meta name="theme-color" content="#f0ebe0" media="(prefers-color-scheme: light)" />
+        <meta name="theme-color" content="#ffffff" />
       </head>
       <body className="antialiased">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "Person", name: "Divyansh Ahuja",
+          url: site, jobTitle: "Software Engineer", sameAs: Object.values(profiles),
+        }) }} />
         <ThemeProvider>
-          <LenisProvider>
-            {/* Fixed background grid */}
-            <div className="bg-grid" aria-hidden="true" />
-            {children}
-          </LenisProvider>
+          {children}
         </ThemeProvider>
       </body>
     </html>

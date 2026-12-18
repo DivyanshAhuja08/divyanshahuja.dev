@@ -7,17 +7,25 @@ const EDUCATION = [
   {
     icon: "🎓",
     degree: "Bachelor of Engineering (B.E.)",
-    major: "Computer Science & Engineering",
+    major: "Computer Science & Engineering | Aug 2023 - May 2027 | Final year",
     school: "Chandigarh University",
     score: "CGPA: 8.6",
-    courses: ["DSA", "DBMS", "OS", "CN", "Cloud Computing", "System Design", "Distributed Systems", "Software Engineering"],
+    courses: ["DSA", "OOP", "Computer Architecture", "DBMS", "OS", "CN", "Cloud Computing", "System Design", "Distributed Systems", "Software Engineering"],
   },
   {
     icon: "📚",
     degree: "Class XII",
-    major: "Science Stream",
+    major: "Science Stream | Mar 2022 - Mar 2023",
     school: "Indus Public School, Jind, Haryana",
     score: "Percentage: 93.4%",
+    courses: [],
+  },
+  {
+    icon: "X",
+    degree: "Class X",
+    major: "Secondary education",
+    school: "The Lord Shiva Model School, Jind, Haryana",
+    score: "",
     courses: [],
   },
 ];
@@ -42,14 +50,14 @@ export default function Education() {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
           {EDUCATION.map((edu, i) => (
             <motion.div
               key={edu.school}
               initial={{ opacity: 0, y: 28 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: i * 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-              className="card-lift panel-sheen flex gap-5 p-6 mesh-card border border-[var(--border)] rounded-[1.75rem]"
+              className="card-lift panel-sheen flex gap-3 p-4 xl:p-6 mesh-card border border-[var(--border)] rounded-[1.75rem] sm:max-lg:first:col-span-2"
             >
               <span className="text-4xl shrink-0">{edu.icon}</span>
               <div>

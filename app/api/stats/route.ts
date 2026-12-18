@@ -31,8 +31,8 @@ export async function GET() {
         "Referer": "https://codolio.com/",
         "Accept": "application/json",
       },
-      // No cache — always fetch fresh data from Codolio
-      cache: "no-store",
+      next: { revalidate: 300 },
+      signal: AbortSignal.timeout(8000),
     });
 
     if (!res.ok) {
@@ -56,20 +56,20 @@ export async function GET() {
     const codestudio = profiles.find((p) => p.platform === "codestudio");
 
     const lcStats = {
-      current: leetcode?.userStats?.currentRating ?? 1920,
+      current: leetcode?.userStats?.currentRating ?? null,
       max: leetcode?.userStats?.maxRating ?? 1982,
       badge: leetcode?.userStats?.contestBadgeName ?? "Knight",
       solved: leetcode?.totalQuestionStats?.totalQuestionCounts ?? 1053,
     };
 
     const cfStats = {
-      current: codeforces?.userStats?.currentRating ?? 1266,
+      current: codeforces?.userStats?.currentRating ?? null,
       max: codeforces?.userStats?.maxRating ?? 1445,
       solved: codeforces?.totalQuestionStats?.totalQuestionCounts ?? 231,
     };
 
     const ccStats = {
-      current: codechef?.userStats?.currentRating ?? 1459,
+      current: codechef?.userStats?.currentRating ?? null,
       max: codechef?.userStats?.maxRating ?? 1485,
       solved: codechef?.totalQuestionStats?.totalQuestionCounts ?? 40,
     };

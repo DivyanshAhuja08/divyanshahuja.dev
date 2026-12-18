@@ -1,0 +1,148 @@
+export const introduction = "I build AI assistants, full-stack applications, and cloud systems. I also compete in programming contests and have researched processor security at IIT Ropar.";
+export const about = [
+  "I am a final-year Computer Science and Engineering undergraduate at Chandigarh University, graduating in 2027, with a strong foundation in software engineering, data structures, algorithms, and system design.",
+  "My technical interests span Generative AI, Agentic AI, Retrieval-Augmented Generation, backend engineering, full-stack development, and cloud-native applications.",
+  "During my research internship at IIT Ropar, I worked on adaptive cache architectures and hardware security, exploring techniques to improve resilience against cache-based side-channel attacks using simulation and performance analysis.",
+  "I enjoy developing intelligent AI agents, scalable backend systems, serverless applications, and practical software solutions that address real-world challenges.",
+  "Having solved over 1,700 competitive programming problems and achieved the Knight rank on LeetCode and Specialist rank on Codeforces, I bring strong analytical thinking, problem-solving abilities, and engineering discipline to every project.",
+  "Beyond development, I have contributed to technical leadership, hackathons, coding competitions, and university-level technical events."
+];
+export const skills = {
+  "Programming Languages": [
+    "Python",
+    "C++",
+    "Java",
+    "JavaScript",
+    "SQL",
+    "C",
+    "TypeScript"
+  ],
+  "Generative AI & Agentic AI": [
+    "Generative AI",
+    "Agentic AI",
+    "Large Language Models (LLMs)",
+    "LangChain",
+    "LangGraph",
+    "AI Agents",
+    "Retrieval-Augmented Generation (RAG)",
+    "LLM Tool Calling",
+    "Prompt Engineering",
+    "Hugging Face",
+    "Groq API",
+    "GPT-OSS Models",
+    "Sentence Transformers",
+    "Vector Embeddings",
+    "Vector Stores",
+    "Semantic Search",
+    "Document Processing",
+    "Text Chunking",
+    "Agent Workflow Orchestration",
+    "Graph-Based AI Workflows",
+    "StateGraph",
+    "ToolNode"
+  ],
+  "Data Science & Machine Learning": [
+    "NumPy",
+    "Structured Data Processing"
+  ],
+  "Frontend Development": [
+    "React.js",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Tailwind CSS",
+    "Responsive Web Design",
+    "React Hooks",
+    "Component-Based Architecture",
+    "Next.js"
+  ],
+  "Backend Development": [
+    "Node.js",
+    "Express.js",
+    "RESTful APIs",
+    "API Integration",
+    "Authentication and Authorization",
+    "JWT",
+    "Middleware",
+    "Backend System Design",
+    "Asynchronous Programming",
+    "Spring Boot (basic)"
+  ],
+  "Databases & Storage": [
+    "MongoDB",
+    "MySQL",
+    "PostgreSQL",
+    "Redis",
+    "Amazon DynamoDB",
+    "Vector Stores",
+    "Amazon S3"
+  ],
+  "Cloud Computing & DevOps": [
+    "Amazon Web Services (AWS)",
+    "AWS Lambda",
+    "Amazon S3",
+    "Amazon SQS",
+    "Amazon DynamoDB",
+    "Docker",
+    "Serverless Architecture",
+    "Event-Driven Architecture",
+    "Git",
+    "GitHub",
+    "CI/CD",
+    "Vercel",
+    "Postman",
+    "GitHub Actions",
+    "Amazon ECR"
+  ],
+  "Computer Science Fundamentals": [
+    "Data Structures and Algorithms",
+    "Object-Oriented Programming",
+    "Database Management Systems",
+    "Operating Systems",
+    "Computer Networks",
+    "Computer Architecture",
+    "System Design Fundamentals",
+    "Competitive Programming",
+    "Problem Solving",
+    "Algorithm Optimization",
+    "Time and Space Complexity"
+  ],
+  "Research & Specialized Technologies": [
+    "ChampSim",
+    "Cache Architecture",
+    "Hardware Security",
+    "Cache Simulation",
+    "Performance Analysis",
+    "Side-Channel Attack Mitigation",
+    "FFmpeg",
+    "HTTP Live Streaming (HLS)"
+  ]
+};
+export const exploring = [
+  "Advanced Generative AI Applications",
+  "Agentic AI Systems",
+  "Multi-Agent Architectures",
+  "Retrieval-Augmented Generation",
+  "Advanced LangChain Workflows",
+  "LangGraph Agent Orchestration",
+  "LLM Tool Calling",
+  "Vector Databases",
+  "Semantic Search",
+  "AI Workflow Automation",
+  "Scalable Backend Systems",
+  "Distributed Systems",
+  "Cloud-Native Application Development",
+  "Serverless Architecture",
+  "System Design",
+  "Machine Learning",
+  "R",
+  "Pandas",
+  "Exploratory Data Analysis",
+  "Data Visualization",
+  "Data Preprocessing",
+  "Machine Learning Fundamentals",
+  "CSV and JSON Processing",
+  "React Router",
+  "OAuth",
+  "MVC Architecture"
+];

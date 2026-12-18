@@ -1,5 +1,6 @@
 "use client";
 
+import { profiles, resume } from "@/lib/profile";
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { Mail, Phone, Send, CheckCircle, AlertCircle, Loader2 } from "lucide-react";
@@ -29,7 +30,11 @@ export default function Contact() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!form.name || !form.email || !form.message) return;
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setErrorMsg("Please enter your name, email and a message.");
+      setStatus("error");
+      return;
+    }
 
     setStatus("loading");
     setErrorMsg("");
@@ -71,10 +76,10 @@ export default function Contact() {
         >
           <span className="eyebrow font-mono text-xs block mb-4"># contact.exe</span>
           <h2 className="font-display font-bold text-4xl md:text-5xl text-[var(--text)] mb-3">
-            Let&apos;s Connect
+            Let&apos;s Build Something Meaningful
           </h2>
           <p className="text-[var(--text-muted)] max-w-md mx-auto">
-            Open to internships, full-time roles, and exciting collaborations.
+            I am currently open to internships and full-time opportunities in software engineering, backend development, full-stack development, Generative AI, Agentic AI, and cloud engineering. I am graduating in 2027 and excited to contribute to innovative teams solving challenging engineering problems.
           </p>
         </motion.div>
 
@@ -85,10 +90,11 @@ export default function Contact() {
             animate={inView ? { opacity: 1, x: 0 } : {}}
             transition={{ delay: 0.15, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
           >
-            <p className="text-[var(--text-muted)] leading-relaxed mb-8">
-              Whether you&apos;re looking for a backend engineer, full-stack developer, or a dedicated
-              competitive programmer to join your team — I&apos;d love to have a conversation.
-            </p>
+            <div className="filters">
+              <a href={resume} download>Download Resume</a>
+              <a href={resume} target="_blank" rel="noreferrer">Preview PDF</a>
+              {Object.entries(profiles).slice(2).map(([label, href]) => <a key={label} href={href}>{label}</a>)}
+            </div>
 
             <div className="flex flex-col gap-3">
               {CONTACT_INFO.map((info) => (
@@ -118,7 +124,7 @@ export default function Contact() {
             transition={{ delay: 0.25, duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="panel-sheen mesh-card p-8 border border-[var(--border)] rounded-[2rem]"
           >
-            <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+            <form aria-live="polite" onSubmit={handleSubmit} className="flex flex-col gap-5">
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="name" className="text-xs font-medium text-[var(--text-muted)]">
